@@ -1,0 +1,65 @@
+[
+  {
+    "grupo": 1,
+    "slug": "tutorias",
+    "nombre": "Tutorías Académicas Docentes",
+    "descripcion": "Agendamiento, reprogramación y cancelación de horarios de atención de profesores.",
+    "icono": "👨‍🏫",
+    "carpeta": "grupo1-tutorias",
+    "esquema_bd": "grupo1_tutorias"
+  },
+  {
+    "grupo": 2,
+    "slug": "laboratorios",
+    "nombre": "Laboratorios y Salas de Estudio",
+    "descripcion": "Reserva de espacios físicos controlando disponibilidad horaria, equipamiento y aforo máximo.",
+    "icono": "🔬",
+    "carpeta": "grupo2-laboratorios",
+    "esquema_bd": "grupo2_laboratorios"
+  },
+  {
+    "grupo": 3,
+    "slug": "audiovisuales",
+    "nombre": "Préstamo de Equipos Audiovisuales",
+    "descripcion": "Solicitud, entrega y devolución de proyectores, cables y equipos portátiles con control de inventario.",
+    "icono": "📽️",
+    "carpeta": "grupo3-audiovisuales",
+    "esquema_bd": "grupo3_audiovisuales"
+  },
+  {
+    "grupo": 4,
+    "slug": "ayudantias",
+    "nombre": "Ayudantías de Cátedra y Pares",
+    "descripcion": "Registro de horarios de ayudantías, inscripción de estudiantes por asignatura y control de asistencia.",
+    "icono": "📚",
+    "carpeta": "grupo4-ayudantias",
+    "esquema_bd": "grupo4_ayudantias"
+  },
+  {
+    "grupo": 5,
+    "slug": "secretaria",
+    "nombre": "Turnos en Secretaría de Carrera",
+    "descripcion": "Gestión de citas previas para trámites estudiantiles (certificados, homologaciones y solicitudes) evitando filas.",
+    "icono": "🗂️",
+    "carpeta": "grupo5-secretaria",
+    "esquema_bd": "grupo5_secretaria"
+  },
+  {
+    "grupo": 6,
+    "slug": "canchas",
+    "nombre": "Canchas y Espacios Deportivos",
+    "descripcion": "Reserva de instalaciones recreativas del campus politécnico por franjas horarias para grupos estudiantiles.",
+    "icono": "⚽",
+    "carpeta": "grupo6-canchas",
+    "esquema_bd": "grupo6_canchas"
+  },
+  {
+    "grupo": 7,
+    "slug": "bienestar",
+    "nombre": "Citas en Bienestar Estudiantil",
+    "descripcion": "Agendamiento confidencial de consultas médicas, odontológicas o psicológicas según disponibilidad de especialistas.",
+    "icono": "🩺",
+    "carpeta": "grupo7-bienestar",
+    "esquema_bd": "grupo7_bienestar"
+  }
+]
