@@ -105,7 +105,7 @@ export async function cargarSubmodulos(app, { pool, auth }) {
 
       const moduloImportado = await import(pathToFileURL(archivoRoutes).href);
       const createModuleRouter =
-        moduloImportado.default || moduloImportado.createModuleRouter;
+        moduloImportado.createModuleRouter || moduloImportado.default;
 
       if (typeof createModuleRouter !== 'function') {
         throw new Error(
