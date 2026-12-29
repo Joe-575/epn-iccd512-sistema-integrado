@@ -59,6 +59,13 @@ let siguienteId = 5;
 
 export async function inicializarAuthStore() {
   usarPostgres = await verificarEsquemaCore();
+  if (!usarPostgres) {
+    console.warn(
+      '[ADVERTENCIA] PostgreSQL (esquema core.*) no disponible. ' +
+        'El Hub operará en modo espejo memoria-local solo para pruebas de desarrollo; ' +
+        'no usar para evaluación final.'
+    );
+  }
   return usarPostgres ? 'postgresql (core.*)' : 'memoria-local (espejo core.*)';
 }
 
