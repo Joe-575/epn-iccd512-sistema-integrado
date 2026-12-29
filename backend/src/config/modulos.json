@@ -1,65 +1,93 @@
 [
   {
+    "id": "grupo-1",
     "grupo": 1,
-    "slug": "tutorias",
-    "nombre": "Tutorías Académicas Docentes",
-    "descripcion": "Agendamiento, reprogramación y cancelación de horarios de atención de profesores.",
+    "nombre": "Tutorías Académicas EPN",
+    "nombreCorto": "Tutorías",
+    "descripcion": "Agendamiento, seguimiento y gestión de tutorías académicas docentes en la FIS.",
     "icono": "👨‍🏫",
-    "carpeta": "grupo1-tutorias",
-    "esquema_bd": "grupo1_tutorias"
+    "carpeta": "grupo-1",
+    "esquema_bd": "grupo1",
+    "prefijo_api": "/api/v1/grupo-1",
+    "ruta_frontend": "/modulos/grupo-1",
+    "repositorio": "https://github.com/Carolay28/tutorias-academicas-epn.git"
   },
   {
+    "id": "grupo-2",
     "grupo": 2,
-    "slug": "laboratorios",
-    "nombre": "Laboratorios y Salas de Estudio",
-    "descripcion": "Reserva de espacios físicos controlando disponibilidad horaria, equipamiento y aforo máximo.",
+    "nombre": "Reservas de Laboratorios y Salas de Estudio",
+    "nombreCorto": "Laboratorios y Salas",
+    "descripcion": "Reserva de laboratorios y salas de estudio con control de disponibilidad, equipamiento y aforo.",
     "icono": "🔬",
-    "carpeta": "grupo2-laboratorios",
-    "esquema_bd": "grupo2_laboratorios"
+    "carpeta": "grupo-2",
+    "esquema_bd": "grupo2",
+    "prefijo_api": "/api/v1/grupo-2",
+    "ruta_frontend": "/modulos/grupo-2",
+    "repositorio": "https://github.com/ricardeinzz/Grupo2-Laboratorios-Salas"
   },
   {
+    "id": "grupo-3",
     "grupo": 3,
-    "slug": "audiovisuales",
     "nombre": "Préstamo de Equipos Audiovisuales",
-    "descripcion": "Solicitud, entrega y devolución de proyectores, cables y equipos portátiles con control de inventario.",
+    "nombreCorto": "Audiovisuales",
+    "descripcion": "Solicitud, entrega, devolución e inventario de proyectores y equipamiento audiovisual.",
     "icono": "📽️",
-    "carpeta": "grupo3-audiovisuales",
-    "esquema_bd": "grupo3_audiovisuales"
+    "carpeta": "grupo-3",
+    "esquema_bd": "grupo3",
+    "prefijo_api": "/api/v1/grupo-3",
+    "ruta_frontend": "/modulos/grupo-3",
+    "repositorio": "https://github.com/DAM12CODS/Prestamo-de-Equipos-Audiovisuales"
   },
   {
+    "id": "grupo-4",
     "grupo": 4,
-    "slug": "ayudantias",
-    "nombre": "Ayudantías de Cátedra y Pares",
-    "descripcion": "Registro de horarios de ayudantías, inscripción de estudiantes por asignatura y control de asistencia.",
+    "nombre": "SGA-EPN (Ayudantías de Cátedra y Pares)",
+    "nombreCorto": "Ayudantías",
+    "descripcion": "Catálogo de horarios de ayudantías, inscripción estudiantil y registro de asistencia.",
     "icono": "📚",
-    "carpeta": "grupo4-ayudantias",
-    "esquema_bd": "grupo4_ayudantias"
+    "carpeta": "grupo-4",
+    "esquema_bd": "grupo4",
+    "prefijo_api": "/api/v1/grupo-4",
+    "ruta_frontend": "/modulos/grupo-4",
+    "repositorio": "https://github.com/jairdavid06/SGA-EPN-Grupo4"
   },
   {
+    "id": "grupo-5",
     "grupo": 5,
-    "slug": "secretaria",
-    "nombre": "Turnos en Secretaría de Carrera",
-    "descripcion": "Gestión de citas previas para trámites estudiantiles (certificados, homologaciones y solicitudes) evitando filas.",
+    "nombre": "Sistema de Turnos de Secretaría",
+    "nombreCorto": "Secretaría",
+    "descripcion": "Reserva de turnos de atención para trámites académicos y administrativos en secretaría.",
     "icono": "🗂️",
-    "carpeta": "grupo5-secretaria",
-    "esquema_bd": "grupo5_secretaria"
+    "carpeta": "grupo-5",
+    "esquema_bd": "grupo5",
+    "prefijo_api": "/api/v1/grupo-5",
+    "ruta_frontend": "/modulos/grupo-5",
+    "repositorio": "https://github.com/venuzBG/sistema_turnos_secretaria"
   },
   {
+    "id": "grupo-6",
     "grupo": 6,
-    "slug": "canchas",
-    "nombre": "Canchas y Espacios Deportivos",
-    "descripcion": "Reserva de instalaciones recreativas del campus politécnico por franjas horarias para grupos estudiantiles.",
+    "nombre": "Reservas de Canchas",
+    "nombreCorto": "Canchas",
+    "descripcion": "Reserva de canchas y espacios deportivos por franjas horarias con control de cruces y aforo.",
     "icono": "⚽",
-    "carpeta": "grupo6-canchas",
-    "esquema_bd": "grupo6_canchas"
+    "carpeta": "grupo-6",
+    "esquema_bd": "grupo6",
+    "prefijo_api": "/api/v1/grupo-6",
+    "ruta_frontend": "/modulos/grupo-6",
+    "repositorio": "https://github.com/Joe-575/epn-iccd512-grupo6-canchas"
   },
   {
+    "id": "grupo-7",
     "grupo": 7,
-    "slug": "bienestar",
-    "nombre": "Citas en Bienestar Estudiantil",
-    "descripcion": "Agendamiento confidencial de consultas médicas, odontológicas o psicológicas según disponibilidad de especialistas.",
+    "nombre": "Citas de Bienestar Estudiantil",
+    "nombreCorto": "Bienestar",
+    "descripcion": "Agendamiento confidencial de atención médica, odontológica y psicológica estudiantil.",
     "icono": "🩺",
-    "carpeta": "grupo7-bienestar",
-    "esquema_bd": "grupo7_bienestar"
+    "carpeta": "grupo-7",
+    "esquema_bd": "grupo7",
+    "prefijo_api": "/api/v1/grupo-7",
+    "ruta_frontend": "/modulos/grupo-7",
+    "repositorio": "https://github.com/KineticBlaze23/citas_bienestar_estudiantil_G7"
   }
 ]

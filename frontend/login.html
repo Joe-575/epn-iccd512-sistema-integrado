@@ -1,168 +1,167 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar Sesión — Sistema Universitario EPN</title>
-  <link rel="stylesheet" href="/shared/theme.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar Sesión — SGA-FIS EPN</title>
+  <link rel="stylesheet" href="/shared/css/epn_fis.css" />
+  <script src="/shared/js/auth-client.js"></script>
   <style>
-    .login-wrapper {
-      min-height: 100vh;
+    .login-screen {
+      min-height: calc(100vh - 36px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
-      background: linear-gradient(135deg, #1F3A5F 0%, #13253E 100%);
+      padding: 28px 16px;
+      background: radial-gradient(circle at top right, rgba(30, 77, 140, 0.22), transparent 55%),
+                  var(--bg);
     }
-    .login-card {
+    .login-panel {
       width: 100%;
-      max-width: 440px;
-      background: var(--color-tarjeta);
-      border-radius: 14px;
-      padding: 32px 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
-      border-top: 5px solid var(--color-dorado);
+      max-width: 470px;
+      border-top: 5px solid var(--epn-gold);
     }
-    .login-header {
+    .login-head {
       text-align: center;
-      margin-bottom: 22px;
-    }
-    .login-logo {
-      display: inline-block;
-      background: var(--color-primario);
-      color: #FFFFFF;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 8px;
-      letter-spacing: 1px;
-      margin-bottom: 10px;
-    }
-    .login-header h1 {
-      font-size: 1.3rem;
-      color: var(--color-primario);
-      margin-bottom: 4px;
-    }
-    .login-header p {
-      font-size: 0.88rem;
-      color: var(--color-texto-secundario);
-    }
-    .tabs-auth {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--color-fondo);
-      padding: 4px;
-      border-radius: 8px;
       margin-bottom: 20px;
     }
-    .tab-btn {
+    .login-badge {
+      display: inline-block;
+      background: var(--epn-navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+    .login-head h1 {
+      font-size: 1.28rem;
+      margin-bottom: 4px;
+    }
+    .login-head p {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .auth-tab {
       border: none;
       background: transparent;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
       padding: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--color-texto-secundario);
       border-radius: 6px;
       cursor: pointer;
     }
-    .tab-btn.activo {
-      background: #FFFFFF;
-      color: var(--color-primario);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    .auth-tab.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
     }
-    .demo-box {
+    .demo-section {
       margin-top: 20px;
-      padding: 12px;
-      background: #F8FAFC;
-      border: 1px dashed var(--color-borde);
-      border-radius: 8px;
-      font-size: 0.82rem;
-      color: var(--color-texto-secundario);
+      padding: 13px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
     }
-    .demo-box strong {
-      color: var(--color-primario);
+    .demo-section strong {
       display: block;
-      margin-bottom: 6px;
+      color: var(--ink);
+      margin-bottom: 4px;
     }
-    .demo-btns {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .demo-btns button {
-      flex: 1;
-      padding: 6px 8px;
-      font-size: 0.78rem;
-      border: 1px solid var(--color-borde);
-      background: #FFFFFF;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--color-primario);
-    }
-    .demo-btns button:hover {
-      background: #EEF2F7;
-    }
-    .oculto {
-      display: none;
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 9px;
     }
   </style>
 </head>
 <body>
-  <main class="login-wrapper">
-    <section class="login-card">
-      <div class="login-header">
-        <span class="login-logo">EPN • FIS</span>
-        <h1>Sistema de Recursos y Servicios Universitarios</h1>
-        <p>Acceso único integrado (SSO) — Paralelo GR1CC</p>
+  <div class="utility-bar">
+    <div class="utility-bar-inner">
+      <div class="utility-inst">
+        <span>Escuela Politécnica Nacional</span>
+        <span class="utility-dot">•</span>
+        <span>Facultad de Ingeniería de Sistemas — SGA-FIS</span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" class="utility-btn" id="login-font-dec" title="Reducir fuente">A-</button>
+        <button type="button" class="utility-btn" id="login-font-reset" title="Fuente normal">A</button>
+        <button type="button" class="utility-btn" id="login-font-inc" title="Aumentar fuente">A+</button>
+        <button type="button" class="utility-btn" id="login-theme-btn">🌙 Oscuro</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="login-screen">
+    <section class="card login-panel">
+      <div class="login-head">
+        <span class="login-badge">EPN • FIS • GR1CC</span>
+        <h1>Sistema Unificado de Servicios FIS</h1>
+        <p>Autenticación centralizada JWT y RBAC Híbrido (Grupos 1 al 7)</p>
       </div>
 
-      <div class="tabs-auth">
-        <button type="button" class="tab-btn activo" id="tab-login">Iniciar Sesión</button>
-        <button type="button" class="tab-btn" id="tab-registro">Registrarse</button>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab is-active" id="tab-login">Iniciar Sesión</button>
+        <button type="button" class="auth-tab" id="tab-registro">Registro Estudiante</button>
       </div>
 
-      <div id="mensaje-alerta" class="alerta-epn oculto"></div>
+      <div id="mensaje-alerta" class="flash hidden"></div>
 
-      <!-- Formulario de Login -->
       <form id="form-login">
-        <div class="campo-epn">
+        <div class="form-group">
           <label for="login-correo">Correo institucional</label>
-          <input type="email" id="login-correo" placeholder="nombre.apellido@epn.edu.ec" required>
+          <input type="email" id="login-correo" placeholder="usuario@epn.edu.ec" required />
         </div>
-        <div class="campo-epn">
+        <div class="form-group">
           <label for="login-password">Contraseña</label>
-          <input type="password" id="login-password" placeholder="••••••••" required>
+          <input type="password" id="login-password" placeholder="••••••••" required />
         </div>
-        <button type="submit" class="btn-epn btn-epn-primario" style="width: 100%;">
-          Ingresar al Módulo Principal
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Ingresar al Portal Unificado
         </button>
       </form>
 
-      <!-- Formulario de Registro (RF-01, RF-02) -->
-      <form id="form-registro" class="oculto">
-        <div class="campo-epn">
+      <form id="form-registro" class="hidden">
+        <div class="form-group">
           <label for="reg-nombre">Nombre completo</label>
-          <input type="text" id="reg-nombre" placeholder="Ej. María Fernanda Pérez" required>
+          <input type="text" id="reg-nombre" placeholder="Ej. Ana María Pérez" required />
         </div>
-        <div class="campo-epn">
+        <div class="form-group">
           <label for="reg-correo">Correo institucional (@epn.edu.ec)</label>
-          <input type="email" id="reg-correo" placeholder="maria.perez@epn.edu.ec" required>
+          <input type="email" id="reg-correo" placeholder="ana.perez@epn.edu.ec" required />
         </div>
-        <div class="campo-epn">
+        <div class="form-group">
           <label for="reg-password">Contraseña (mínimo 6 caracteres)</label>
-          <input type="password" id="reg-password" placeholder="••••••••" required>
+          <input type="password" id="reg-password" placeholder="••••••••" required />
         </div>
-        <button type="submit" class="btn-epn btn-epn-primario" style="width: 100%;">
-          Crear cuenta institucional
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Crear cuenta con rol ESTUDIANTE
         </button>
       </form>
 
-      <div class="demo-box">
-        <strong>Accesos rápidos para prueba local:</strong>
-        <span>Haz clic para autocompletar credenciales de prueba:</span>
-        <div class="demo-btns">
-          <button type="button" id="btn-demo-estu">👤 Estudiante EPN</button>
-          <button type="button" id="btn-demo-admin">🛡️ Administrador</button>
+      <div class="demo-section">
+        <strong>Perfiles semilla del esquema <code>core</code> (pruebas RBAC):</strong>
+        <span>Selecciona un rol global para autocompletar credenciales:</span>
+        <div class="demo-grid">
+          <button type="button" class="btn btn-secondary btn-sm" data-demo="estudiante">🎓 ESTUDIANTE</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo="docente">👨‍🏫 DOCENTE</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo="gestor">🛠️ GESTOR (+Sub-roles)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo="admin">🛡️ ADMIN Global</button>
         </div>
       </div>
     </section>

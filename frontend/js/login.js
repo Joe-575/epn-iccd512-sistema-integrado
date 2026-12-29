@@ -1,6 +1,5 @@
 (function () {
-  // Si ya tiene sesión activa, enviar directo al Módulo Principal
-  if (localStorage.getItem('epn_token') && localStorage.getItem('epn_usuario')) {
+  if (window.AuthClient && window.AuthClient.isAuthenticated()) {
     window.location.replace('/');
     return;
   }
@@ -10,37 +9,55 @@
   const formLogin = document.getElementById('form-login');
   const formRegistro = document.getElementById('form-registro');
   const alerta = document.getElementById('mensaje-alerta');
+  const btnTheme = document.getElementById('login-theme-btn');
+
+  function actualizarBotonTema() {
+    const actual = document.documentElement.getAttribute('data-theme') || 'light';
+    btnTheme.textContent = actual === 'dark' ? '☀ Claro' : '🌙 Oscuro';
+  }
+  actualizarBotonTema();
+
+  btnTheme.addEventListener('click', () => {
+    window.AuthClient.toggleTheme();
+    actualizarBotonTema();
+  });
+
+  document.getElementById('login-font-dec').addEventListener('click', () => {
+    const actual = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-scale')) || 1;
+    window.AuthClient.setFontScale(actual - 0.08);
+  });
+  document.getElementById('login-font-reset').addEventListener('click', () => {
+    window.AuthClient.setFontScale(1);
+  });
+  document.getElementById('login-font-inc').addEventListener('click', () => {
+    const actual = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-scale')) || 1;
+    window.AuthClient.setFontScale(actual + 0.08);
+  });
 
   function mostrarAlerta(texto, tipo = 'error') {
     alerta.textContent = texto;
-    alerta.className = `alerta-epn ${tipo === 'exito' ? 'alerta-epn-exito' : 'alerta-epn-error'}`;
+    alerta.className = `flash ${tipo === 'ok' ? 'flash-ok' : 'flash-error'}`;
   }
 
   function ocultarAlerta() {
-    alerta.className = 'alerta-epn oculto';
+    alerta.className = 'flash hidden';
   }
 
   tabLogin.addEventListener('click', () => {
-    tabLogin.classList.add('activo');
-    tabRegistro.classList.remove('activo');
-    formLogin.classList.remove('oculto');
-    formRegistro.classList.add('oculto');
+    tabLogin.classList.add('is-active');
+    tabRegistro.classList.remove('is-active');
+    formLogin.classList.remove('hidden');
+    formRegistro.classList.add('hidden');
     ocultarAlerta();
   });
 
   tabRegistro.addEventListener('click', () => {
-    tabRegistro.classList.add('activo');
-    tabLogin.classList.remove('activo');
-    formRegistro.classList.remove('oculto');
-    formLogin.classList.add('oculto');
+    tabRegistro.classList.add('is-active');
+    tabLogin.classList.remove('is-active');
+    formRegistro.classList.remove('hidden');
+    formLogin.classList.add('hidden');
     ocultarAlerta();
   });
-
-  function guardarSesionYEntrar(data) {
-    localStorage.setItem('epn_token', data.token);
-    localStorage.setItem('epn_usuario', JSON.stringify(data.usuario));
-    window.location.href = '/';
-  }
 
   formLogin.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -54,14 +71,15 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ correo, password })
       });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) {
-        mostrarAlerta(data.mensaje || 'No se pudo iniciar sesión.');
+      const body = await resp.json();
+      if (!resp.ok || !body.token) {
+        mostrarAlerta(body.error || 'No se pudo iniciar sesión.');
         return;
       }
-      guardarSesionYEntrar(data);
+      window.AuthClient.setSession(body.token, body.user);
+      window.location.href = '/';
     } catch (_err) {
-      mostrarAlerta('Error de conexión con el servidor principal.');
+      mostrarAlerta('Error de conexión con el servidor Hub.');
     }
   });
 
@@ -78,27 +96,32 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre_completo, correo, password })
       });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) {
-        mostrarAlerta(data.mensaje || 'No se pudo registrar la cuenta.');
+      const body = await resp.json();
+      if (!resp.ok || !body.token) {
+        mostrarAlerta(body.error || 'No se pudo completar el registro.');
         return;
       }
-      guardarSesionYEntrar(data);
+      window.AuthClient.setSession(body.token, body.user);
+      window.location.href = '/';
     } catch (_err) {
-      mostrarAlerta('Error de conexión con el servidor principal.');
+      mostrarAlerta('Error de conexión con el servidor Hub.');
     }
   });
 
-  // Botones de autocompletado rápido para pruebas locales
-  document.getElementById('btn-demo-estu').addEventListener('click', () => {
-    tabLogin.click();
-    document.getElementById('login-correo').value = 'estudiante@epn.edu.ec';
-    document.getElementById('login-password').value = 'Estu123*';
-  });
+  const credencialesDemo = {
+    estudiante: { correo: 'estudiante@epn.edu.ec', pass: 'Estu123*' },
+    docente:    { correo: 'docente@epn.edu.ec',    pass: 'Docente123*' },
+    gestor:     { correo: 'gestor@epn.edu.ec',     pass: 'Gestor123*' },
+    admin:      { correo: 'admin@epn.edu.ec',      pass: 'Admin123*' }
+  };
 
-  document.getElementById('btn-demo-admin').addEventListener('click', () => {
-    tabLogin.click();
-    document.getElementById('login-correo').value = 'admin@epn.edu.ec';
-    document.getElementById('login-password').value = 'Admin123*';
+  document.querySelectorAll('[data-demo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const perfil = credencialesDemo[btn.getAttribute('data-demo')];
+      if (!perfil) return;
+      tabLogin.click();
+      document.getElementById('login-correo').value = perfil.correo;
+      document.getElementById('login-password').value = perfil.pass;
+    });
   });
 })();

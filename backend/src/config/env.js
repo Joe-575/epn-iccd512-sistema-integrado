@@ -1,8 +1,7 @@
-require('dotenv').config();
+import 'dotenv/config';
 
-module.exports = {
-  PORT: Number(process.env.PORT) || 3000,
-  JWT_SECRET: process.env.JWT_SECRET || 'epn_iccd512_gr1cc_secreto_integrado_2026B',
-  JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '1h',
-  DATABASE_URL: process.env.DATABASE_URL || null
-};
+export const PORT = Number(process.env.PORT) || 3000;
+export const JWT_SECRET =
+  process.env.JWT_SECRET || 'sga_fis_epn_iccd512_gr1cc_secreto_2026B';
+export const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '2h';
+export const DATABASE_URL = process.env.DATABASE_URL || null;

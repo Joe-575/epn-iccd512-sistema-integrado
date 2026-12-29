@@ -1,164 +1,164 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo Principal — Servicios Universitarios EPN</title>
-  <link rel="stylesheet" href="/shared/theme.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Unificado FIS-EPN — SGA-FIS-Integracion</title>
+  <link rel="stylesheet" href="/shared/css/epn_fis.css" />
   <style>
-    .hero-portal {
-      background: linear-gradient(120deg, #1F3A5F 0%, #2E5C94 100%);
-      color: #FFFFFF;
-      border-radius: 12px;
-      padding: 26px 28px;
-      margin-bottom: 24px;
+    .portal-hero {
+      background: linear-gradient(125deg, #0f2744 0%, #1e4d8c 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
-      box-shadow: var(--sombra-suave);
+      gap: 18px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--epn-gold);
     }
-    .hero-portal h1 {
-      font-size: 1.5rem;
+    .portal-hero h1 {
+      font-size: 1.45rem;
       margin-bottom: 6px;
     }
-    .hero-portal p {
-      font-size: 0.95rem;
-      opacity: 0.9;
-      max-width: 680px;
+    .portal-hero p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      max-width: 700px;
     }
-    .resumen-badges {
+    .portal-kpis {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .kpi-chip {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 10px 16px;
+    .portal-kpi {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 10px 15px;
       border-radius: 10px;
       text-align: center;
-      min-width: 120px;
+      min-width: 118px;
     }
-    .kpi-chip strong {
+    .portal-kpi strong {
       display: block;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
     }
-    .kpi-chip span {
-      font-size: 0.78rem;
-      opacity: 0.88;
+    .portal-kpi span {
+      font-size: 0.76rem;
+      opacity: 0.9;
     }
-    .grid-modulos {
+    .modules-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
-    .card-modulo {
+    .module-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-      position: relative;
-      overflow: hidden;
+      gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .card-modulo.es-activo:hover {
+    .module-card.is-ready:hover {
       transform: translateY(-3px);
-      box-shadow: var(--sombra-hover);
-      border-color: var(--color-acento);
+      border-color: var(--epn-blue);
     }
-    .card-top {
+    .module-card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .icono-modulo {
-      font-size: 1.9rem;
-      background: var(--color-fondo);
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
+    .module-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--color-borde);
+      font-size: 1.65rem;
     }
-    .estado-pill {
+    .module-meta-line {
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .estado-activo {
-      background: var(--color-exito-fondo);
-      color: var(--color-exito);
-    }
-    .estado-pendiente {
-      background: #EEF2F7;
-      color: var(--color-texto-secundario);
-    }
-    .estado-error {
-      background: var(--color-error-fondo);
-      color: var(--color-error);
-    }
-    .etiqueta-grupo {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--color-primario-hover);
       text-transform: uppercase;
       letter-spacing: 0.4px;
+      color: var(--epn-blue);
       margin-bottom: 4px;
     }
-    .card-modulo h2 {
-      font-size: 1.12rem;
-      color: var(--color-texto);
-      margin-bottom: 8px;
+    .module-card h2 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
     }
-    .card-modulo p {
-      font-size: 0.9rem;
-      color: var(--color-texto-secundario);
-      margin-bottom: 18px;
+    .module-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
     }
-    .detalle-tecnico {
-      font-size: 0.78rem;
-      color: var(--color-texto-secundario);
-      background: #F8FAFC;
-      padding: 8px 10px;
-      border-radius: 6px;
-      margin-bottom: 14px;
-      border: 1px solid var(--color-borde);
+    .module-spec {
+      font-size: 0.77rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 10px;
+    }
+    .module-spec code {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .module-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body>
-  <!-- Barra institucional compartida en modo Portal Principal -->
-  <script src="/shared/navbar.js" data-portal="true"></script>
-
-  <main class="contenedor-epn">
-    <section class="hero-portal">
+  <main class="mod-hub-portal">
+    <section class="portal-hero">
       <div>
-        <h1 id="saludo-usuario">Bienvenido al Portal Universitario EPN</h1>
-        <p>Seleccione cualquiera de los subsistemas de la facultad para gestionarlo con su sesión única activa, y regrese en cualquier momento a este panel principal.</p>
+        <h1 id="saludo-usuario">Bienvenido al Sistema Unificado FIS-EPN</h1>
+        <p>
+          Seleccione cualquiera de los <strong>7 módulos integrados</strong> de Ingeniería de Software I (<code>ICCD512 - GR1CC</code>).
+          Su sesión JWT y permisos RBAC se comparten automáticamente en todo el ecosistema.
+        </p>
       </div>
-      <div class="resumen-badges">
-        <div class="kpi-chip">
+      <div class="portal-kpis">
+        <div class="portal-kpi">
           <strong id="kpi-activos">0</strong>
           <span>Módulos Activos</span>
         </div>
-        <div class="kpi-chip">
+        <div class="portal-kpi">
           <strong id="kpi-total">7</strong>
-          <span>Grupos GR1CC</span>
+          <span>Grupos Oficiales</span>
+        </div>
+        <div class="portal-kpi">
+          <strong id="kpi-modo-db">—</strong>
+          <span>Motor Auth `core`</span>
         </div>
       </div>
     </section>
 
-    <section id="contenedor-modulos" class="grid-modulos">
-      <p>Cargando subsistemas universitarios...</p>
+    <div id="resumen-permisos" class="flash flash-info hidden"></div>
+
+    <section id="contenedor-modulos" class="modules-grid">
+      <p>Cargando registro oficial de los 7 módulos...</p>
     </section>
   </main>
 
+  <script src="/shared/js/auth-client.js"></script>
+  <script src="/shared/js/shell.js"></script>
   <script src="/js/portal.js"></script>
 </body>
 </html>
